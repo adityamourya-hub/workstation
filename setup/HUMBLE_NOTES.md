@@ -1,8 +1,7 @@
 # Running these projects on Ubuntu 22.04 + ROS 2 Humble
 
 The code targets **Ubuntu 24.04 + ROS 2 Jazzy + Gazebo Harmonic**. If your laptop runs
-**Ubuntu 22.04 + Humble**, these are the edits that matter. Say in the interview which one you
-actually ran.
+**Ubuntu 22.04 + Humble**, these are the edits that matter.
 
 | Area | Jazzy (as shipped) | Humble change |
 |---|---|---|
