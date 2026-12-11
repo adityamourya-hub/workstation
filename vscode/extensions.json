@@ -1,0 +1,13 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "ms-vscode.cpptools",
+    "redhat.vscode-yaml",
+    "redhat.vscode-xml",
+    "twxs.cmake",
+    "platformio.platformio-ide",
+    "mshr-h.veriloghdl",
+    "bierner.markdown-mermaid",
+    "ms-vscode-remote.remote-containers"
+  ]
+}

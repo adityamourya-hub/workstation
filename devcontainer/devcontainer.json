@@ -1,0 +1,15 @@
+{
+  "name": "robotics-jazzy",
+  "build": { "dockerfile": "Dockerfile", "context": "../.." },
+  "runArgs": ["--net=host", "--privileged", "-e", "DISPLAY=${localEnv:DISPLAY}",
+              "-v", "/tmp/.X11-unix:/tmp/.X11-unix", "-v", "/dev:/dev"],
+  "workspaceMount": "source=${localWorkspaceFolder},target=/work,type=bind",
+  "workspaceFolder": "/work",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-vscode.cpptools", "redhat.vscode-yaml",
+                     "redhat.vscode-xml", "twxs.cmake", "mshr-h.veriloghdl",
+                     "platformio.platformio-ide", "bierner.markdown-mermaid"]
+    }
+  }
+}

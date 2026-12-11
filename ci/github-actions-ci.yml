@@ -1,0 +1,41 @@
+# Copy to .github/workflows/ci.yml at the repo root.
+# Every push: ROS-free unit tests for all projects, Verilog testbenches, colcon build of 1-4.
+name: ci
+on: [push, pull_request]
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y python3-pytest python3-numpy python3-scipy python3-matplotlib
+      - name: pytest (ROS-free cores)
+        run: |
+          (cd 01_frontier_exploration_amr/robot_ws/src/amr_exploration && python3 -m pytest -q test/)
+          (cd 02_lidar_imu_sensor_fusion/robot_ws/src/amr_fusion        && python3 -m pytest -q test/)
+          (cd 03_drone_gps_spoofing_detection/drone_ws/src/drone_spoof_detection && python3 -m pytest -q test/)
+          (cd 04_microros_obstacle_rover/rover_ws/src/rover_avoidance    && python3 -m pytest -q test/)
+          (cd 05_fpga_dvs_event_processing/host && python3 -m pytest -q)
+
+  verilog-sim:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y iverilog python3-numpy
+      - name: testbenches (fail the job on any FAIL line)
+        working-directory: 05_fpga_dvs_event_processing
+        run: make sim | tee sim.log && ! grep -q FAIL sim.log && grep -c PASS sim.log
+
+  colcon-build:
+    runs-on: ubuntu-24.04
+    container: osrf/ros:jazzy-desktop
+    steps:
+      - uses: actions/checkout@v4
+      - name: build + test ROS packages (deps that have no binary are skipped by rosdep -r)
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          apt-get update && rosdep update
+          for ws in 01_frontier_exploration_amr/robot_ws 02_lidar_imu_sensor_fusion/robot_ws 04_microros_obstacle_rover/rover_ws; do
+            (cd $ws && rosdep install --from-paths src --ignore-src -r -y && colcon build && colcon test && colcon test-result --verbose)
+          done
