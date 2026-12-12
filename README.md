@@ -1,18 +1,9 @@
-# Robotics Workstation Setup
+# Workstation
 
-One Ubuntu laptop, five robotics projects. This repo is the shared foundation: the OS-level install, the dev environment, CI, and the tooling every project builds on. Each project repo then adds only what it needs on top.
 
 ![Overall workstation](docs/overall_workstation.png)
 
 ## The projects it supports
-
-| Repo | What it is |
-|---|---|
-| [exploration_amr](https://github.com/adityamourya-hub/exploration_amr) | Autonomous frontier exploration & mapping (ROS 2 + Nav2 + Gazebo) |
-| [lidar_imu_sensor](https://github.com/adityamourya-hub/lidar_imu_sensor) | LiDAR–IMU EKF sensor fusion, slip-robust odometry |
-| [gps_spoofing_detection](https://github.com/adityamourya-hub/gps_spoofing_detection) | Drone telemetry + GPS-spoofing detection (PX4 SITL + MQTT) |
-| [microros-obstacle-rover](https://github.com/adityamourya-hub/microros-obstacle-rover) | micro-ROS obstacle-avoiding rover on ESP32 |
-| [fpga_dvs_event_processing](https://github.com/adityamourya-hub/fpga_dvs_event_processing) | DVS event-camera processing on Artix-7 FPGA |
 
 ## Machine requirements
 
@@ -40,7 +31,7 @@ Then each project adds its own stack via its own `scripts/install_deps.sh`:
 - **microros-obstacle-rover** — PlatformIO, micro-ROS agent
 - **fpga_dvs_event_processing** — iverilog, GTKWave, pyserial (+ Vivado notes; Vivado itself is a manual ~50 GB install)
 
-## What's in this repo
+## 
 
 | Path | What it is |
 |---|---|
@@ -51,10 +42,4 @@ Then each project adds its own stack via its own `scripts/install_deps.sh`:
 | `ci/github-actions-ci.yml` | CI: pytest for all projects, Verilog testbenches, colcon build + test |
 | `vscode/extensions.json` | Recommended VS Code extensions (Python, C++, YAML, XML, PlatformIO, Verilog, Mermaid) |
 
-## Daily habits that make this setup actually pleasant
-
-- One tmux session per project (`scripts/start_workstation.sh` in each repo) so the layout is identical every run
-- `source install/setup.bash` in every new terminal — the VS Code `ros2` terminal profile does this automatically
-- Set `ROS_DOMAIN_ID` per project if two ROS systems ever share a network
-- Record a rosbag of anything interesting — a bug you can replay is a bug you can fix
-- Run `check_workstation.sh` and the unit tests after any system update
+#nit tests after any system update
