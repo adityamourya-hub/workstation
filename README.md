@@ -3,7 +3,31 @@
 
 ![Overall workstation](docs/overall_workstation.png)
 
+## Demo: the checks this workstation exists to run
+
+`ci/run_ros_free_checks.sh` runs the ROS-free half of `ci/github-actions-ci.yml` (the pytest
+and Verilog-simulation jobs) against the five project repos cloned side by side. This capture
+is from a clean Ubuntu 24.04 machine on 2026-12-12. The `colcon-build` job needs ROS 2 Jazzy
+and was not run here.
+
+![ROS-free checks across all projects](docs/demo/ros_free_checks.png)
+
+```bash
+for r in exploration_amr lidar_imu_sensor gps_spoofing_detection microros-obstacle-rover fpga_dvs_event_processing; do
+  git clone https://github.com/adityamourya-hub/$r
+done
+bash workstation/ci/run_ros_free_checks.sh
+```
+
 ## The projects it supports
+
+| Project | What its demo shows |
+|---|---|
+| [exploration_amr](https://github.com/adityamourya-hub/exploration_amr) | frontier exploration of the warehouse world until the completion monitor says done |
+| [lidar_imu_sensor](https://github.com/adityamourya-hub/lidar_imu_sensor) | wheel slip bursts vs. an EKF that follows the gyro |
+| [gps_spoofing_detection](https://github.com/adityamourya-hub/gps_spoofing_detection) | IMU dead reckoning catching jump / ramp / drag GPS attacks |
+| [microros-obstacle-rover](https://github.com/adityamourya-hub/microros-obstacle-rover) | the avoidance state machine driving a closed-loop room |
+| [fpga_dvs_event_processing](https://github.com/adityamourya-hub/fpga_dvs_event_processing) | Verilog BA filter, bit-exact vs. the Python model, with waveforms |
 
 ## Machine requirements
 
